@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --background: 0.97 0.015 85;
+    --foreground: 0.18 0.04 50;
+    --card: 0.99 0.008 80;
+    --card-foreground: 0.18 0.04 50;
+    --popover: 0.99 0.008 80;
+    --popover-foreground: 0.18 0.04 50;
+    --primary: 0.52 0.16 142;
+    --primary-foreground: 0.99 0.01 80;
+    --secondary: 0.88 0.06 95;
+    --secondary-foreground: 0.25 0.08 55;
+    --muted: 0.92 0.02 85;
+    --muted-foreground: 0.52 0.04 70;
+    --accent: 0.82 0.14 75;
+    --accent-foreground: 0.18 0.06 50;
+    --destructive: 0.6 0.22 27;
+    --destructive-foreground: 0.99 0.01 80;
+    --border: 0.88 0.04 85;
+    --input: 0.88 0.04 85;
+    --ring: 0.52 0.16 142;
+    --radius: 0.75rem;
+    --chart-1: 0.52 0.16 142;
+    --chart-2: 0.75 0.14 75;
+    --chart-3: 0.65 0.18 30;
+    --chart-4: 0.55 0.19 270;
+    --chart-5: 0.7 0.2 15;
+    --sidebar: 0.95 0.02 80;
+    --sidebar-foreground: 0.18 0.04 50;
+    --sidebar-primary: 0.52 0.16 142;
+    --sidebar-primary-foreground: 0.99 0.01 80;
+    --sidebar-accent: 0.88 0.06 95;
+    --sidebar-accent-foreground: 0.25 0.08 55;
+    --sidebar-border: 0.88 0.04 85;
+    --sidebar-ring: 0.52 0.16 142;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Bricolage Grotesque", "General Sans", sans-serif;
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Fraunces", "Bricolage Grotesque", sans-serif;
+  }
+}
+
+/* Game-specific animations */
+@keyframes bean-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.bean-bounce {
+  animation: bean-bounce 0.8s ease-in-out infinite;
+}
+.wiggle {
+  animation: wiggle 0.5s ease-in-out infinite;
+}
+.pop-in {
+  animation: pop-in 0.3s ease-out forwards;
+}
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Game panel glass effect */
+.game-panel {
+  background: rgba(255, 251, 240, 0.92);
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(255, 220, 100, 0.4);
+  box-shadow: 0 8px 32px rgba(80, 60, 20, 0.15);
+}
+
+.game-btn {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: all 0.15s ease;
+}
+
+.game-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.game-btn:active {
+  transform: translateY(0);
+}
+
+/* Voice chat pulse */
+@keyframes pulse-speaking {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(100, 220, 100, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(100, 220, 100, 0);
+  }
+}
+.speaking-pulse {
+  animation: pulse-speaking 0.8s ease-in-out infinite;
+}
